@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { Product } from "../schema/model.js";
 
 export const productRoute = Router();
 
@@ -34,12 +35,57 @@ export const productRoute = Router();
 // })
 
 productRoute
-.route("/")
-.post( (req, res, next) => {})
-.get( (req, res, next) => {});
+  .route("/")
+  .post(async (req, res, next) => {
+    try {
+      let result = await Product.create(req.body);
+
+      res.status(200).json({
+        sucess: true,
+        message: "Product created successfully",
+        result: result,
+      });
+    } catch (error) {
+      res.status(400).json({
+        sucess: false,
+        message: error.message,
+      });
+    }
+  })
+  .get(async (req, res, next) => {
+    try {
+      let result = await Product.find(req.params.id);
+
+      res.status(200).json({
+        sucess: true,
+        message: "Product read successfully",
+        result: result,
+      });
+    } catch (error) {
+      res.status(400).json({
+        sucess: false,
+        message: error.message,
+      });
+    }
+  });
 
 productRoute
-.route("/id")
-.get( (req, res, next) => {})
-.patch( (req, res, next) => {})
-.delete( (req, res, next) => {});
+  .route("/id")
+  .get(async (req, res, next) => {
+    try {
+      let result = await Product.findById(req.params.id);
+
+      res.status(200).json({
+        sucess: true,
+        message: "Product read successfully",
+        result: result,
+      });
+    } catch (error) {
+      res.status(400).json({
+        sucess: false,
+        message: error.message,
+      });
+    }
+  })
+  .patch((req, res, next) => {})
+  .delete((req, res, next) => {});

@@ -6,6 +6,9 @@ import { productRoute } from "./src/route/productRoute.js";
 import { userRoute } from "./src/route/userRoute.js";
 import { json } from "express";
 import { jobRoute } from "./src/route/jobRoute.js";
+import { connecttodb } from "./src/connecttodb.js";
+
+connecttodb();
 
 const app = express();
 
